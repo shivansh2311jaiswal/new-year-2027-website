@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027, Saumya</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <img src="assets/images/couple.webp" alt="Romantic couple background" class="bg-photo" />
+  <div class="bg-overlay"></div>
+  <div id="petals-container"></div>
+
+  <audio id="bg-music" loop preload="auto" src="assets/audio/piano.mp3"></audio>
+
+  <header class="site-header">
+    <a href="index.html" class="logo-kfm" data-transition>
+      <span class="crown-icon">♛</span>ShiSa
+    </a>
+    <div class="header-center">For You ♡</div>
+    <div class="music-control">
+      <button id="music-toggle" class="music-toggle" type="button">
+        ♪ <span id="music-status">Music OFF</span>
+      </button>
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume" />
+    </div>
+  </header>
+
+  <main class="page-main fade-in-up">
+    <p class="eyebrow">A SPECIAL SURPRISE FOR</p>
+    <h1 class="script-title countdown-name">Saumya ♡</h1>
+
+    <div class="countdown-grid">
+      <div class="countdown-box">
+        <span id="days" class="countdown-value">00</span>
+        <span class="countdown-label">DAYS</span>
+      </div>
+      <div class="countdown-box">
+        <span id="hours" class="countdown-value">00</span>
+        <span class="countdown-label">HOURS</span>
+      </div>
+      <div class="countdown-box">
+        <span id="mins" class="countdown-value">00</span>
+        <span class="countdown-label">MINS</span>
+      </div>
+      <div class="countdown-box">
+        <span id="secs" class="countdown-value">00</span>
+        <span class="countdown-label">SECS</span>
+      </div>
+    </div>
+
+    <p class="subtitle-serif countdown-note">Your surprise opens at midnight, as 2027 begins...</p>
+
+    <a href="pages/welcome.html" class="btn-glow" data-transition>Skip countdown </a>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/navigation.js"></script>
+</body>
+</html>

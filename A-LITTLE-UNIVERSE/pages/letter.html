@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dearest Saumya</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+<body>
+  <div class="page-bg page-bg--solid"></div>
+  <div id="petals-container"></div>
+  <canvas id="fireworks-canvas"></canvas>
+
+  <audio id="bg-music" loop preload="auto" src="../assets/audio/piano.mp3"></audio>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo-kfm" data-transition>
+      <span class="crown-icon">♛</span>ShiSa
+    </a>
+    <div class="header-center">For You ♡</div>
+    <div class="music-control">
+      <button id="music-toggle" class="music-toggle" type="button">
+        ♪ <span id="music-status">Music OFF</span>
+      </button>
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume" />
+    </div>
+  </header>
+
+  <main class="page-main fade-in-up">
+    <article class="cream-card">
+      <h2>My Dearest Saumya ♡</h2>
+      <p>As we step into 2027, I just want you to know...</p>
+      <p>You make my world brighter, my days happier and my heart fuller.<br />Thank you for being you.</p>
+      <p>Here is to more dreams, more memories, and a beautiful year ahead...</p>
+      <p>Happy New Year, Saumya Chuhiyaaa Jii! ♡</p>
+      <div class="letter-signature">— Shivansh</div>
+    </article>
+
+    <button id="finale-btn" class="btn-glow" style="margin-top: 28px;" type="button">
+      One Last Surprise →
+    </button>
+  </main>
+
+  <section id="finale-overlay" class="finale-overlay" aria-hidden="true">
+    <h1 class="gold-title welcome-heading">Happy<br />New Year</h1>
+    <div class="welcome-year">2027</div>
+    <p class="subtitle-serif" style="font-size: 1.8rem; margin-bottom: 10px;">To my favorite person, Saumya ♡</p>
+    <p class="subtitle-serif" style="margin-bottom: 16px;">May this year bring us more love, happiness and endless memories together...</p>
+    <p class="eyebrow" style="margin-bottom: 24px;">TAP ANYWHERE FOR MORE FIREWORKS ♡</p>
+    <a href="../index.html" class="btn-glow" data-transition>Replay Experience →</a>
+  </section>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/music.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script>
+    (function () {
+      const finaleBtn = document.getElementById('finale-btn');
+      const finaleOverlay = document.getElementById('finale-overlay');
+      const canvas = document.getElementById('fireworks-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      if (!canvas || !ctx) return;
+
+      let particles = [];
+      let autoTimer = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      function spawnBurst(x, y) {
+        const colors = ['#ff4da6', '#ffd1e6', '#f5d08a', '#ff85c0', '#ffffff'];
+        const count = 52;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.15;
+          const speed = 2.4 + Math.random() * 4.8;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.013 + Math.random() * 0.008,
+            radius: 2.2 + Math.random() * 1.8,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
+        }
+      }
+
+      function renderLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.985;
+          p.vy = p.vy * 0.985 + 0.05;
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = p.color;
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(renderLoop);
+      }
+      renderLoop();
+
+      if (finaleBtn && finaleOverlay) {
+        finaleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          finaleOverlay.classList.add('visible');
+          finaleOverlay.setAttribute('aria-hidden', 'false');
+          spawnBurst(canvas.width * 0.28, canvas.height * 0.32);
+          spawnBurst(canvas.width * 0.72, canvas.height * 0.28);
+
+          clearInterval(autoTimer);
+          autoTimer = setInterval(() => {
+            spawnBurst(
+              canvas.width * (0.18 + Math.random() * 0.64),
+              canvas.height * (0.18 + Math.random() * 0.42)
+            );
+          }, 1500);
+        });
+      }
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('a, button, input, .music-control')) return;
+        spawnBurst(e.clientX, e.clientY);
+      });
+    })();
+  </script>
+</body>
+</html>

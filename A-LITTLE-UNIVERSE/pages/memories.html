@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Beautiful Memories — Saumya</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+</head>
+<body>
+  <div class="page-bg page-bg--solid"></div>
+  <div id="petals-container"></div>
+
+  <audio id="bg-music" loop preload="auto" src="../assets/audio/piano.mp3"></audio>
+
+  <header class="site-header">
+    <a href="../index.html" class="logo-kfm" data-transition>
+      <span class="crown-icon">♛</span>ShiSa
+    </a>
+    <div class="header-center">For You ♡</div>
+    <div class="music-control">
+      <button id="music-toggle" class="music-toggle" type="button">
+        ♪ <span id="music-status">Music OFF</span>
+      </button>
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volume" />
+    </div>
+  </header>
+
+  <main class="page-main fade-in-up" style="justify-content: flex-start;">
+    <h1 class="script-title memories-heading">Our Beautiful Memories ♡</h1>
+    <p class="subtitle-serif">Every picture holds a little story.</p>
+
+    <section class="memories-grid">
+      <figure class="polaroid-card" style="--tilt: -2.2deg;">
+        <img class="polaroid-img" src="../assets/images/memory-1.png" alt="Memory 1" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: 1.8deg;">
+        <img class="polaroid-img" src="../assets/images/memory-2.png" alt="Memory 2" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: -1.6deg;">
+        <img class="polaroid-img" src="../assets/images/memory-3.png" alt="Memory 3" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: 2.1deg;">
+        <img class="polaroid-img" src="../assets/images/memory-4.png" alt="Memory 4" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: 1.5deg;">
+        <img class="polaroid-img" src="../assets/images/memory-5.png" alt="Memory 5" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: -2deg;">
+        <img class="polaroid-img" src="../assets/images/memory-6.png" alt="Memory 6" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: 2deg;">
+        <img class="polaroid-img" src="../assets/images/memory-7.png" alt="Memory 7" />
+      </figure>
+      <figure class="polaroid-card" style="--tilt: -1.4deg;">
+        <img class="polaroid-img" src="../assets/images/memory-8.jpg" alt="Memory 8" />
+      </figure>
+    </section>
+
+    <a href="letter.html" class="btn-glow" data-transition>Read My Letter →</a>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/music.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script>
+    const cards = document.querySelectorAll('.polaroid-card');
+    cards.forEach((card, i) => {
+      setTimeout(() => card.classList.add('revealed'), 140 * i);
+    });
+  </script>
+</body>
+</html>

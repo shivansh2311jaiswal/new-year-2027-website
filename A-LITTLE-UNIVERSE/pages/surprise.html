@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Your Surprise — Saumya</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/animations.css" />
+  </head>
+  <body>
+    <img
+      src="../assets/images/couple.webp"
+      alt="Romantic couple background"
+      class="bg-photo"
+    />
+    <div class="bg-overlay"></div>
+    <div id="petals-container"></div>
+
+    <audio
+      id="bg-music"
+      loop
+      preload="auto"
+      src="../assets/audio/piano.mp3"
+    ></audio>
+
+    <header class="site-header">
+      <a href="../index.html" class="logo-kfm" data-transition>
+        <span class="crown-icon">♛</span>ShiSa
+      </a>
+      <div class="header-center">For You ♡</div>
+      <div class="music-control">
+        <button id="music-toggle" class="music-toggle" type="button">
+          ♪ <span id="music-status">Music OFF</span>
+        </button>
+        <input
+          id="volume-slider"
+          class="volume-slider"
+          type="range"
+          min="0"
+          max="1"
+          step="0.05"
+          value="0.6"
+          aria-label="Volume"
+        />
+      </div>
+    </header>
+
+    <main class="page-main fade-in-up">
+      <p class="eyebrow">A SPECIAL SURPRISE FOR</p>
+      <h1 class="script-title countdown-name" style="margin-bottom: 6px">
+        Saumya ♡
+      </h1>
+      <p class="eyebrow" style="margin-bottom: 18px">
+        THIS NEW YEAR... WITH ALL MY LOVE ♡
+      </p>
+
+      <div class="surprise-stage">
+        <div class="decor-side">
+          <img
+            class="decor-img"
+            src="../assets/images/roses-candle.jfif"
+            alt="Roses and candle decoration"
+            onerror="this.style.display = 'none'"
+          />
+        </div>
+
+        <div
+          class="envelope-wrapper"
+          id="envelope"
+          role="button"
+          tabindex="0"
+          aria-label="Open Envelope"
+        >
+          <div class="envelope-body">
+            <div class="envelope-flap"></div>
+
+            <div class="envelope-letter">
+              <h2>For you, Saumya ♡</h2>
+              <p class="typewriter-text">
+                <span id="typed-note"></span
+                ><span
+                  id="cursor"
+                  class="typing-cursor"
+                  style="display: none"
+                ></span>
+              </p>
+            </div>
+
+            <div class="envelope-front"></div>
+            <div class="envelope-ribbon"></div>
+            <div class="crown-seal">♛</div>
+          </div>
+        </div>
+
+        <div class="decor-side">
+          <img
+            class="decor-img snow-globe-img"
+            src="../assets/images/snow-globe.jfif"
+            alt="2027 snow globe"
+            onerror="
+              this.style.display = 'none';
+              this.nextElementSibling.style.display = 'flex';
+            "
+          />
+          <div class="snow-globe-fallback" style="display: none">
+            <span class="snow-globe-year">2027</span>
+            <span style="color: #ff85c0; font-size: 1.5rem">♡</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="open-surprise-btn" class="btn-glow" type="button">
+        ✉ Click to Open Your Surprise →
+      </button>
+
+      <a
+        id="memories-btn"
+        href="memories.html"
+        class="btn-glow"
+        style="margin-top: 16px; display: none"
+        data-transition
+      >
+        See Our Memories →
+      </a>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/music.js"></script>
+    <script src="../js/navigation.js"></script>
+    <script>
+      const envelope = document.getElementById("envelope");
+      const openBtn = document.getElementById("open-surprise-btn");
+      const memoriesBtn = document.getElementById("memories-btn");
+      const typedNote = document.getElementById("typed-note");
+      const cursor = document.getElementById("cursor");
+
+      const message =
+        "Some memories of 2026 will always remain special, and You will always be the best and one of the Most Beautiful Part Of It. Bas 2027 me yahi dua hai ki aapki smile kabhi kam naa ho aur life aapko Infinite And Endless Happiness De...💗";
+      let opened = false;
+
+      function typeMessage(index) {
+        if (index < message.length) {
+          typedNote.textContent += message.charAt(index);
+          setTimeout(() => typeMessage(index + 1), 38);
+        } else {
+          cursor.style.display = "none";
+          memoriesBtn.style.display = "inline-flex";
+        }
+      }
+
+      function openEnvelope() {
+        if (opened) return;
+        opened = true;
+        envelope.classList.add("open");
+        openBtn.style.display = "none";
+
+        setTimeout(() => {
+          cursor.style.display = "inline-block";
+          typeMessage(0);
+        }, 900);
+      }
+
+      envelope.addEventListener("click", openEnvelope);
+      envelope.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") openEnvelope();
+      });
+      openBtn.addEventListener("click", openEnvelope);
+    </script>
+  </body>
+</html>
